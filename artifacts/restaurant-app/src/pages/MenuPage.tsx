@@ -91,8 +91,8 @@ const MenuPage = () => {
   if (paymentSuccess) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-500">
-        <CheckCircle2 className="w-24 h-24 text-primary mb-8" />
-        <h1 className="font-display text-7xl tracking-wide mb-4">{t.success.heading}</h1>
+        <CheckCircle2 className="w-16 h-16 md:w-24 md:h-24 text-primary mb-8" />
+        <h1 className="font-display text-5xl md:text-7xl tracking-wide mb-4">{t.success.heading}</h1>
         {tableNumber && (
           <p className="font-display text-3xl text-primary tracking-widest mb-4">{t.success.table} {tableNumber}</p>
         )}
@@ -129,15 +129,15 @@ const MenuPage = () => {
     return (
       <Card key={item.id} className="overflow-hidden border-border bg-card hover:border-primary/50 transition-colors rounded-none group">
         <CardContent className="p-0">
-          <div className="p-6 sm:flex sm:items-start sm:justify-between gap-6 relative">
+          <div className="p-4 md:p-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 relative">
             {showIndex && (
               <div className="absolute top-4 right-6 font-display text-[6rem] leading-none text-foreground/5 select-none pointer-events-none">
                 {String(index + 1).padStart(2, "0")}
               </div>
             )}
             <div className="flex-1 relative z-10">
-              <h3 className="font-display text-3xl tracking-wide uppercase mb-3">{details.name}</h3>
-              <p className="text-muted-foreground font-sans leading-relaxed mb-4 max-w-xl text-sm">
+              <h3 className="font-display text-2xl md:text-3xl tracking-wide uppercase mb-3">{details.name}</h3>
+              <p className="text-muted-foreground font-sans leading-relaxed mb-4 max-w-xl text-xs md:text-sm">
                 {details.description}
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -153,13 +153,13 @@ const MenuPage = () => {
                 ))}
               </div>
             </div>
-            <div className="mt-4 sm:mt-0 shrink-0 flex flex-col items-end gap-4 relative z-10">
-              <div className="text-2xl font-display text-primary tracking-wide">
+            <div className="mt-4 sm:mt-0 shrink-0 flex flex-col items-center sm:items-end justify-between sm:justify-start gap-4 relative z-10 w-full sm:w-auto flex-row sm:flex-col">
+              <div className="text-xl md:text-2xl font-display text-primary tracking-wide">
                 ${item.price.toFixed(2)}
               </div>
               <Button
                 onClick={() => addToCart(item)}
-                className="bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-10 px-6 text-sm transition-transform hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-10 px-6 text-sm transition-transform hover:scale-105 active:scale-95"
                 data-testid={`button-add-${item.id}`}
               >
                 {t.menu.addToOrder}
@@ -175,12 +175,12 @@ const MenuPage = () => {
     <div className="min-h-screen bg-background text-foreground font-sans pb-32">
       {/* Navigation */}
       <header className="sticky top-0 z-50 bg-background border-b border-border">
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <h1 className="font-display text-4xl tracking-widest">
+        <div className="container mx-auto px-4 md:px-6 h-14 lg:h-20 flex items-center justify-between">
+          <h1 className="font-display text-2xl lg:text-4xl tracking-widest">
             JACO<span className="text-primary">.</span>
           </h1>
           <div className="flex items-center">
-            <nav className="flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-8">
               <Link href="/book" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book">
                 {t.nav.bookATable}
               </Link>
@@ -188,7 +188,7 @@ const MenuPage = () => {
                 {t.nav.location}
               </Link>
             </nav>
-            <div className="ml-6 border-l border-border pl-6 h-8 flex items-center">
+            <div className="md:ml-6 md:border-l md:border-border md:pl-6 h-8 flex items-center">
               <LanguageToggle />
             </div>
           </div>
@@ -196,18 +196,18 @@ const MenuPage = () => {
       </header>
 
       {/* Hero Section */}
-      <div className="border-b border-border bg-background py-20 lg:py-28">
-        <div className="container mx-auto px-6">
+      <div className="border-b border-border bg-background py-12 md:py-20 lg:py-28">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-12 items-center justify-between">
             <div className="lg:w-1/2">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-6 block">
+              <span className="text-primary text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6 block">
                 {t.hero.label}
               </span>
-              <h2 className="font-display text-6xl lg:text-9xl leading-[0.85] tracking-wide mb-8">
+              <h2 className="font-display text-5xl md:text-7xl lg:text-9xl leading-[0.85] tracking-wide mb-8">
                 {t.hero.line1}<br />
                 <span className="text-primary">{t.hero.line2.charAt(0)}</span> {t.hero.line2.slice(1)}
               </h2>
-              <p className="text-muted-foreground text-lg max-w-md leading-relaxed font-sans">
+              <p className="text-muted-foreground text-base lg:text-lg max-w-md leading-relaxed font-sans">
                 {t.hero.tagline}
               </p>
             </div>
@@ -223,15 +223,15 @@ const MenuPage = () => {
         </div>
       </div>
 
-      <main className="container mx-auto px-6 py-16 lg:flex lg:gap-16">
+      <main className="container mx-auto px-4 md:px-6 py-10 md:py-14 lg:py-16 flex flex-col xl:flex-row xl:gap-16">
         {/* Menu Sections */}
-        <div className="lg:w-2/3 space-y-16">
+        <div className="w-full xl:w-2/3 space-y-16">
 
           {/* ── MAINS ─────────────────────────────────────────── */}
           <section>
             <div className="mb-8 flex items-end gap-4 border-b border-border pb-4">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase">{t.sections.ourMenu}</span>
-              <h2 className="font-display text-4xl tracking-wide uppercase leading-none">{t.sections.mains}</h2>
+              <span className="text-primary text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">{t.sections.ourMenu}</span>
+              <h2 className="font-display text-3xl md:text-4xl tracking-wide uppercase leading-none">{t.sections.mains}</h2>
             </div>
             <div className="space-y-6">
               {MENU_ITEMS.map((item, index) => (
@@ -243,21 +243,21 @@ const MenuPage = () => {
           {/* ── SIDES ─────────────────────────────────────────── */}
           <section>
             <div className="mb-8 flex items-end gap-4 border-b border-border pb-4">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase">{t.sections.addOn}</span>
-              <h2 className="font-display text-4xl tracking-wide uppercase leading-none">{t.sections.sides}</h2>
+              <span className="text-primary text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">{t.sections.addOn}</span>
+              <h2 className="font-display text-3xl md:text-4xl tracking-wide uppercase leading-none">{t.sections.sides}</h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SIDES_ITEMS.map((item) => {
                 const details = getMenuItemDetails(item.id, item.name, item.description);
                 return (
                   <Card key={item.id} className="border-border bg-card hover:border-primary/50 transition-colors rounded-none">
-                    <CardContent className="p-5">
+                    <CardContent className="p-4 md:p-6">
                       <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 className="font-display text-2xl tracking-wide uppercase leading-tight">{details.name}</h3>
+                        <h3 className="font-display text-xl md:text-2xl tracking-wide uppercase leading-tight">{details.name}</h3>
                         <span className="font-display text-xl text-primary tracking-wide shrink-0">${item.price.toFixed(2)}</span>
                       </div>
-                      <p className="text-muted-foreground text-xs leading-relaxed mb-4">{details.description}</p>
-                      <div className="flex items-center justify-between gap-2">
+                      <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-4">{details.description}</p>
+                      <div className="flex items-center justify-between gap-2 mt-4 sm:mt-0">
                         <div className="flex flex-wrap gap-1">
                           {item.popular && (
                             <span className="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase border border-primary/20">{t.menu.popular}</span>
@@ -268,7 +268,7 @@ const MenuPage = () => {
                         </div>
                         <Button
                           onClick={() => addToCart(item)}
-                          className="bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-8 px-4 text-xs shrink-0"
+                          className="w-full sm:w-auto bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-8 px-4 text-xs shrink-0"
                           data-testid={`button-add-${item.id}`}
                         >
                           {t.menu.add}
@@ -284,8 +284,8 @@ const MenuPage = () => {
           {/* ── BREAKFAST ─────────────────────────────────────── */}
           <section>
             <div className="mb-2 flex items-end gap-4 border-b border-border pb-4">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase">{t.sections.morning}</span>
-              <h2 className="font-display text-4xl tracking-wide uppercase leading-none">{t.sections.breakfast}</h2>
+              <span className="text-primary text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">{t.sections.morning}</span>
+              <h2 className="font-display text-3xl md:text-4xl tracking-wide uppercase leading-none">{t.sections.breakfast}</h2>
             </div>
             <p className="text-muted-foreground text-xs font-bold tracking-widest uppercase mb-8">
               {t.sections.breakfastNote}
@@ -300,21 +300,21 @@ const MenuPage = () => {
           {/* ── DRINKS ────────────────────────────────────────── */}
           <section>
             <div className="mb-8 flex items-end gap-4 border-b border-border pb-4">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase">{t.sections.thirsty}</span>
-              <h2 className="font-display text-4xl tracking-wide uppercase leading-none">{t.sections.drinks}</h2>
+              <span className="text-primary text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">{t.sections.thirsty}</span>
+              <h2 className="font-display text-3xl md:text-4xl tracking-wide uppercase leading-none">{t.sections.drinks}</h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {DRINKS_ITEMS.map((item) => {
                 const details = getMenuItemDetails(item.id, item.name, item.description);
                 return (
                   <Card key={item.id} className="border-border bg-card hover:border-primary/50 transition-colors rounded-none">
-                    <CardContent className="p-5">
+                    <CardContent className="p-4 md:p-6">
                       <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 className="font-display text-2xl tracking-wide uppercase leading-tight">{details.name}</h3>
+                        <h3 className="font-display text-xl md:text-2xl tracking-wide uppercase leading-tight">{details.name}</h3>
                         <span className="font-display text-xl text-primary tracking-wide shrink-0">${item.price.toFixed(2)}</span>
                       </div>
-                      <p className="text-muted-foreground text-xs leading-relaxed mb-4">{details.description}</p>
-                      <div className="flex items-center justify-between gap-2">
+                      <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-4">{details.description}</p>
+                      <div className="flex items-center justify-between gap-2 mt-4 sm:mt-0">
                         <div className="flex flex-wrap gap-1">
                           {item.popular && (
                             <span className="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase border border-primary/20">{t.menu.popular}</span>
@@ -325,7 +325,7 @@ const MenuPage = () => {
                         </div>
                         <Button
                           onClick={() => addToCart(item)}
-                          className="bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-8 px-4 text-xs shrink-0"
+                          className="w-full sm:w-auto bg-primary hover:bg-primary/80 text-background font-bold tracking-widest uppercase rounded-none h-8 px-4 text-xs shrink-0"
                           data-testid={`button-add-${item.id}`}
                         >
                           {t.menu.add}
@@ -341,9 +341,9 @@ const MenuPage = () => {
         </div>
 
         {/* ── ORDER SUMMARY & PAYMENT ───────────────────────── */}
-        <div className="lg:w-1/3 mt-16 lg:mt-0">
-          <div className="sticky top-28">
-            <h3 className="font-display text-5xl tracking-wide mb-6 uppercase">{t.cart.yourOrder}</h3>
+        <div className="w-full xl:w-1/3 mt-10 xl:mt-0">
+          <div className="xl:sticky xl:top-24">
+            <h3 className="font-display text-4xl lg:text-5xl tracking-wide mb-6 uppercase">{t.cart.yourOrder}</h3>
 
             {/* Table Number */}
             <div className="border border-border bg-card p-5 mb-4 flex items-center gap-4">
@@ -374,7 +374,7 @@ const MenuPage = () => {
               ) : (
                 <div className="animate-in fade-in duration-300">
                   {/* Cart items */}
-                  <div className="space-y-4 mb-6 max-h-[35vh] overflow-y-auto pr-2">
+                  <div className="space-y-4 mb-6 max-h-[40vh] xl:max-h-[35vh] overflow-y-auto pr-2">
                     {cart.map((item) => {
                       const details = getMenuItemDetails(item.menuItem.id, item.menuItem.name, item.menuItem.description);
                       return (
@@ -440,7 +440,7 @@ const MenuPage = () => {
                   {/* Payment */}
                   <div className="space-y-4">
                     <h3 className="text-xs font-bold text-primary uppercase tracking-[0.2em]">{t.cart.paymentMethod}</h3>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2 md:gap-3">
                       {PAYMENT_METHODS.map((method) => (
                         <button
                           key={method.id}

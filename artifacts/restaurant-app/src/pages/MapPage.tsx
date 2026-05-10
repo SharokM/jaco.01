@@ -33,18 +33,18 @@ const MapPage = () => {
     <div className="min-h-screen bg-background text-foreground font-sans">
       {/* Navigation */}
       <header className="sticky top-0 z-50 bg-background border-b border-border">
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="container mx-auto px-4 md:px-6 h-14 lg:h-20 flex items-center justify-between">
           <Link href="/" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-back">
             {t.map.backToMenu || t.nav.menu}
           </Link>
-          <h1 className="font-display text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
+          <h1 className="font-display text-2xl lg:text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
             JACO<span className="text-primary">.</span>
           </h1>
           <div className="flex items-center">
-            <Link href="/book" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book-from-map">
+            <Link href="/book" className="hidden md:block text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book-from-map">
               {t.nav.book}
             </Link>
-            <div className="ml-6 border-l border-border pl-6 h-8 flex items-center">
+            <div className="md:ml-6 md:border-l md:border-border md:pl-6 h-8 flex items-center">
               <LanguageToggle />
             </div>
           </div>
@@ -52,35 +52,35 @@ const MapPage = () => {
       </header>
 
       {/* Hero Section */}
-      <div className="border-b border-border bg-background py-20 lg:py-32 text-center">
-        <div className="container mx-auto px-6">
+      <div className="border-b border-border bg-background py-14 md:py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-4 md:px-6">
           <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-6 block">
             {t.map.findUs}
           </span>
-          <h1 className="font-display text-6xl lg:text-9xl leading-[0.85] tracking-wide mb-8 uppercase">
+          <h1 className="font-display text-4xl md:text-6xl lg:text-9xl leading-[0.85] tracking-wide mb-8 uppercase">
             {RESTAURANT_CONFIG.address.street}
           </h1>
-          <p className="max-w-2xl mx-auto text-muted-foreground text-lg leading-relaxed">
+          <p className="max-w-xl mx-auto text-muted-foreground text-base md:text-lg leading-relaxed">
             {RESTAURANT_CONFIG.description}
           </p>
         </div>
       </div>
 
-      <main className="container mx-auto px-6 py-16 lg:py-24">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12 items-start">
+      <main className="container mx-auto px-4 md:px-6 py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           
           {/* Info Cards */}
           <div className="lg:col-span-2 space-y-8">
             <Card className="border-border bg-card rounded-none overflow-hidden relative">
               <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-              <CardContent className="p-8 space-y-10">
+              <CardContent className="p-5 md:p-8 space-y-6 md:space-y-10">
                 <div>
-                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                  <h3 className="font-display text-3xl md:text-4xl mb-4 tracking-wide uppercase text-foreground">
                     {t.map.location}
                   </h3>
                   <div className="flex items-start gap-4">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
-                    <p className="text-muted-foreground font-sans leading-relaxed text-sm font-medium uppercase tracking-widest">
+                    <p className="text-muted-foreground font-sans leading-relaxed text-xs md:text-sm font-medium uppercase tracking-widest">
                       {RESTAURANT_CONFIG.address.street}<br />
                       {RESTAURANT_CONFIG.address.city}, {RESTAURANT_CONFIG.address.state} {RESTAURANT_CONFIG.address.zip}
                     </p>
@@ -90,12 +90,12 @@ const MapPage = () => {
                 <Separator className="bg-border" />
                 
                 <div>
-                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                  <h3 className="font-display text-3xl md:text-4xl mb-4 tracking-wide uppercase text-foreground">
                     {t.map.hours}
                   </h3>
                   <ul className="space-y-4">
                     {RESTAURANT_CONFIG.hours.map((h, i) => (
-                      <li key={i} className="flex items-start gap-4 text-sm font-medium uppercase tracking-widest">
+                      <li key={i} className="flex items-start gap-4 text-xs md:text-sm font-medium uppercase tracking-widest">
                         <Clock className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                         <div>
                           <span className="text-foreground block mb-1">{h.day}</span>
@@ -109,10 +109,10 @@ const MapPage = () => {
                 <Separator className="bg-border" />
 
                 <div>
-                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                  <h3 className="font-display text-3xl md:text-4xl mb-4 tracking-wide uppercase text-foreground">
                     {t.map.contact}
                   </h3>
-                  <ul className="space-y-4 text-sm font-medium uppercase tracking-widest">
+                  <ul className="space-y-4 text-xs md:text-sm font-medium uppercase tracking-widest">
                     <li className="flex items-center gap-4">
                       <Phone className="w-5 h-5 text-primary shrink-0" />
                       <a href={`tel:${RESTAURANT_CONFIG.phone}`} className="text-muted-foreground hover:text-primary transition-colors">{RESTAURANT_CONFIG.phone}</a>
@@ -142,7 +142,7 @@ const MapPage = () => {
           </div>
 
           {/* Map Frame */}
-          <div className="lg:col-span-3 h-[600px] lg:h-full min-h-[600px] border border-border relative group">
+          <div className="lg:col-span-3 h-[320px] md:h-[460px] lg:h-full min-h-[460px] lg:min-h-[600px] border border-border relative group">
             <iframe
               title="Restaurant Location"
               width="100%"
