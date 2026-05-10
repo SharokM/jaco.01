@@ -7,27 +7,27 @@ export const RESTAURANT_CONFIG = {
   name: "Jaco.",
   tagline: "Farm to table, fire to plate",
   description:
-    "A modern bistro celebrating local ingredients and open-flame cooking in the heart of the city.",
+    "A modern bistro celebrating local ingredients and open-flame cooking in the heart of Marrakech.",
 
   // Contact
-  phone: "+1 (555) 012-3456",
+  phone: "+212 (0) 524 000 000",
   email: "hello@jaco.com",
   website: "www.jaco.com",
 
   // Address — also used to center the map
   address: {
-    street: "142 Harvest Lane",
-    city: "San Francisco",
-    state: "CA",
-    zip: "94103",
-    full: "142 Harvest Lane, San Francisco, CA 94103",
+    street: "Souk Ahl Fes",
+    city: "Marrakech Medina",
+    state: "Marrakech",
+    zip: "40000",
+    full: "Souk Ahl Fes, Marrakech Medina, Morocco 40000",
   },
 
   // Map coordinates (latitude, longitude)
-  // Change these to point to your real location
+  // Souk Ahl Fes, Marrakech Medina
   coordinates: {
-    lat: 37.7749,
-    lng: -122.4194,
+    lat: 31.6315,
+    lng: -7.9874,
   },
 
   // Hours
@@ -39,7 +39,7 @@ export const RESTAURANT_CONFIG = {
 
   // Social links
   social: {
-    instagram: "https://instagram.com/emberandoak",
-    facebook: "https://facebook.com/emberandoak",
+    instagram: "https://instagram.com/jacorestaurant",
+    facebook: "https://facebook.com/jacorestaurant",
   },
 };
