@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "wouter";
-import { ArrowLeft, MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook, CalendarDays } from "lucide-react";
 import { RESTAURANT_CONFIG } from "@/data/restaurant";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,12 +16,15 @@ const MapPage = () => {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-back">
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Menu</span>
+            <span>Menu</span>
           </Link>
           <h1 className="font-serif text-xl font-bold tracking-tight text-foreground">
-            {RESTAURANT_CONFIG.name}
+            Jaco<span className="text-primary">.</span>
           </h1>
-          <div className="w-24"></div> {/* Spacer for centering */}
+          <Link href="/book" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-book-from-map">
+            <CalendarDays className="w-4 h-4" />
+            <span>Book</span>
+          </Link>
         </div>
       </header>
 

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
 import { MENU_ITEMS, MenuItem, PAYMENT_METHODS } from "@/data/menu";
-import { MapPin, Plus, Minus, CreditCard, Smartphone, Wallet, QrCode, CheckCircle2, ShoppingBag } from "lucide-react";
+import { MapPin, Plus, Minus, CreditCard, Smartphone, Wallet, QrCode, CheckCircle2, ShoppingBag, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -72,7 +72,7 @@ const MenuPage = () => {
         <CheckCircle2 className="w-20 h-20 text-primary mb-6 animate-bounce" />
         <h1 className="font-serif text-4xl mb-4">Thank You</h1>
         <p className="text-muted-foreground max-w-md mb-8">
-          Your order has been received and will be prepared shortly. We hope you enjoy your experience at Ember & Oak.
+          Your order has been received and will be prepared shortly. We hope you enjoy your experience at Jaco.
         </p>
         <Button 
           variant="outline" 
@@ -95,12 +95,18 @@ const MenuPage = () => {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground">
-            Ember <span className="text-primary">&</span> Oak
+            Jaco<span className="text-primary">.</span>
           </h1>
-          <Link href="/map" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-map">
-            <MapPin className="w-4 h-4" />
-            <span>Location</span>
-          </Link>
+          <nav className="flex items-center gap-6">
+            <Link href="/book" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-book">
+              <CalendarDays className="w-4 h-4" />
+              <span>Book a Table</span>
+            </Link>
+            <Link href="/map" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-map">
+              <MapPin className="w-4 h-4" />
+              <span>Location</span>
+            </Link>
+          </nav>
         </div>
       </header>
 

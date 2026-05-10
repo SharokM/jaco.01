@@ -4,15 +4,15 @@
 
 export const RESTAURANT_CONFIG = {
   // Basic info
-  name: "Ember & Oak",
+  name: "Jaco.",
   tagline: "Farm to table, fire to plate",
   description:
     "A modern bistro celebrating local ingredients and open-flame cooking in the heart of the city.",
 
   // Contact
   phone: "+1 (555) 012-3456",
-  email: "hello@emberandoak.com",
-  website: "www.emberandoak.com",
+  email: "hello@jaco.com",
+  website: "www.jaco.com",
 
   // Address — also used to center the map
   address: {
