@@ -6,6 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LANGUAGES, LANGUAGE_LABELS } from "@/data/translations";
 
 const TIME_SLOTS = [
   "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM",
@@ -39,6 +41,7 @@ function isBefore(y: number, m: number, d: number, today: Date) {
 type Step = "date" | "time" | "guests" | "details" | "confirm";
 
 const BookingPage = () => {
+  const { language, setLanguage, t } = useLanguage();
   const today = new Date();
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
@@ -81,7 +84,7 @@ const BookingPage = () => {
 
   const formatDate = (key: string) => {
     const [y, m, d] = key.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+    return new Date(y, m - 1, d).toLocaleDateString(language, {
       weekday: "long", month: "long", day: "numeric", year: "numeric",
     }).toUpperCase();
   };
@@ -90,17 +93,35 @@ const BookingPage = () => {
     setConfirmed(true);
   };
 
+  const LanguageToggle = () => (
+    <div className="flex items-center border border-border/40 divide-x divide-border/40 rounded-none overflow-hidden ml-4">
+      {LANGUAGES.map((lang) => (
+        <button
+          key={lang}
+          onClick={() => setLanguage(lang)}
+          className={`px-2 py-1 text-[10px] font-bold tracking-widest uppercase transition-colors ${
+            language === lang
+              ? "text-primary bg-primary/5"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          }`}
+        >
+          {LANGUAGE_LABELS[lang]}
+        </button>
+      ))}
+    </div>
+  );
+
   if (confirmed) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-500 font-sans">
         <CheckCircle2 className="w-24 h-24 text-primary mb-8 animate-bounce" />
-        <h1 className="font-display text-7xl mb-4 tracking-wide">YOU'RE CONFIRMED.</h1>
+        <h1 className="font-display text-7xl mb-4 tracking-wide">{t.booking.confirmed.heading}</h1>
         <p className="text-primary font-bold tracking-widest uppercase mb-4 text-lg">
-          {guests} {guests === 1 ? "GUEST" : "GUESTS"} · {selectedTime}
+          {guests} {guests === 1 ? t.booking.guests.guest : t.booking.guests.guests} · {selectedTime}
         </p>
         <p className="font-display text-4xl text-foreground mb-8 tracking-wider">{selectedDate ? formatDate(selectedDate) : ""}</p>
         <p className="text-muted-foreground font-medium mb-12 max-w-sm leading-relaxed uppercase tracking-widest text-xs">
-          A CONFIRMATION HAS BEEN SENT TO <span className="text-foreground">{email}</span>. WE LOOK FORWARD TO WELCOMING YOU.
+          {t.booking.confirmed.sentTo} <span className="text-foreground">{email}</span>. {t.booking.confirmed.lookForward}
         </p>
         <Button
           variant="outline"
@@ -112,7 +133,7 @@ const BookingPage = () => {
           className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground uppercase font-bold tracking-widest rounded-none h-14 px-8"
           data-testid="button-new-booking"
         >
-          MAKE ANOTHER BOOKING
+          {t.booking.confirmed.another}
         </Button>
       </div>
     );
@@ -127,14 +148,19 @@ const BookingPage = () => {
       <header className="sticky top-0 z-50 bg-background border-b border-border">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-back-menu">
-            MENU
+            {t.nav.menu}
           </Link>
           <h1 className="font-display text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
             JACO<span className="text-primary">.</span>
           </h1>
-          <Link href="/map" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-map-from-book">
-            LOCATION
-          </Link>
+          <div className="flex items-center">
+            <Link href="/map" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-map-from-book">
+              {t.nav.location}
+            </Link>
+            <div className="ml-6 border-l border-border pl-6 h-8 flex items-center">
+              <LanguageToggle />
+            </div>
+          </div>
         </div>
       </header>
 
@@ -170,9 +196,11 @@ const BookingPage = () => {
         {step === "date" && (
           <div className="animate-in fade-in duration-300">
             <div className="text-center mb-12">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 1 OF 5</span>
-              <h2 className="font-display text-7xl tracking-wide uppercase">CHOOSE A DATE</h2>
-              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">SELECT YOUR PREFERRED VISIT DATE</p>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">
+                {t.booking.stepLabel(stepIndex[step] + 1, stepLabels.length)}
+              </span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">{t.booking.date.heading}</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{t.booking.date.subtitle}</p>
             </div>
 
             <Card className="border-border bg-card rounded-none">
@@ -250,8 +278,10 @@ const BookingPage = () => {
         {step === "time" && selectedDate && (
           <div className="animate-in fade-in duration-300">
             <div className="text-center mb-12">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 2 OF 5</span>
-              <h2 className="font-display text-7xl tracking-wide uppercase">CHOOSE A TIME</h2>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">
+                {t.booking.stepLabel(stepIndex[step] + 1, stepLabels.length)}
+              </span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">{t.booking.time.heading}</h2>
               <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{formatDate(selectedDate)}</p>
             </div>
 
@@ -277,7 +307,7 @@ const BookingPage = () => {
             </Card>
 
             <button onClick={() => setStep("date")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-              <ChevronLeft className="w-4 h-4" /> CHANGE DATE
+              <ChevronLeft className="w-4 h-4" /> {t.booking.nav.changeDate}
             </button>
           </div>
         )}
@@ -286,8 +316,10 @@ const BookingPage = () => {
         {step === "guests" && (
           <div className="animate-in fade-in duration-300">
             <div className="text-center mb-12">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 3 OF 5</span>
-              <h2 className="font-display text-7xl tracking-wide uppercase">HOW MANY GUESTS?</h2>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">
+                {t.booking.stepLabel(stepIndex[step] + 1, stepLabels.length)}
+              </span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">{t.booking.guests.heading}</h2>
               <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{selectedDate ? formatDate(selectedDate) : ""} · {selectedTime}</p>
             </div>
 
@@ -307,18 +339,18 @@ const BookingPage = () => {
                     >
                       <Users className="w-6 h-6 mb-2 opacity-50" />
                       <span className="font-display text-6xl leading-none">{n}</span>
-                      <span className="font-display text-xl tracking-wider">{n === 1 ? "GUEST" : "GUESTS"}</span>
+                      <span className="font-display text-xl tracking-wider">{n === 1 ? t.booking.guests.guest : t.booking.guests.guests}</span>
                     </button>
                   ))}
                 </div>
                 <p className="text-center font-display text-xl text-muted-foreground mt-8 tracking-wider">
-                  FOR PARTIES LARGER THAN 8, PLEASE CALL US DIRECTLY.
+                  {t.booking.guests.note}
                 </p>
               </CardContent>
             </Card>
 
             <button onClick={() => setStep("time")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-              <ChevronLeft className="w-4 h-4" /> CHANGE TIME
+              <ChevronLeft className="w-4 h-4" /> {t.booking.nav.changeTime}
             </button>
           </div>
         )}
@@ -327,10 +359,12 @@ const BookingPage = () => {
         {step === "details" && (
           <div className="animate-in fade-in duration-300">
             <div className="text-center mb-12">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 4 OF 5</span>
-              <h2 className="font-display text-7xl tracking-wide uppercase">YOUR DETAILS</h2>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">
+                {t.booking.stepLabel(stepIndex[step] + 1, stepLabels.length)}
+              </span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">{t.booking.details.heading}</h2>
               <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">
-                {guests} {guests === 1 ? "GUEST" : "GUESTS"} · {selectedTime} · {selectedDate ? formatDate(selectedDate) : ""}
+                {guests} {guests === 1 ? t.booking.guests.guest : t.booking.guests.guests} · {selectedTime} · {selectedDate ? formatDate(selectedDate) : ""}
               </p>
             </div>
 
@@ -338,7 +372,7 @@ const BookingPage = () => {
               <CardContent className="p-8 space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <Label htmlFor="name" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">FULL NAME</Label>
+                    <Label htmlFor="name" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">{t.booking.details.name}</Label>
                     <Input
                       id="name"
                       placeholder="JOHN DOE"
@@ -349,7 +383,7 @@ const BookingPage = () => {
                     />
                   </div>
                   <div className="space-y-3">
-                    <Label htmlFor="phone" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">PHONE</Label>
+                    <Label htmlFor="phone" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">{t.booking.details.phone}</Label>
                     <Input
                       id="phone"
                       placeholder="+1 (555) 000-0000"
@@ -361,7 +395,7 @@ const BookingPage = () => {
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <Label htmlFor="email" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">EMAIL</Label>
+                  <Label htmlFor="email" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">{t.booking.details.email}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -374,11 +408,11 @@ const BookingPage = () => {
                 </div>
                 <div className="space-y-3">
                   <Label htmlFor="requests" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">
-                    SPECIAL REQUESTS <span className="opacity-50">(OPTIONAL)</span>
+                    {t.booking.details.requests} <span className="opacity-50">{t.booking.details.requestsOptional}</span>
                   </Label>
                   <textarea
                     id="requests"
-                    placeholder="ALLERGIES, DIETARY REQUIREMENTS, OCCASION..."
+                    placeholder={t.booking.details.requestsPlaceholder}
                     value={specialRequests}
                     onChange={e => setSpecialRequests(e.target.value)}
                     rows={4}
@@ -393,13 +427,13 @@ const BookingPage = () => {
                   onClick={() => setStep("confirm")}
                   data-testid="button-continue"
                 >
-                  CONTINUE TO CONFIRM
+                  {t.booking.details.continue}
                 </Button>
               </CardContent>
             </Card>
 
             <button onClick={() => setStep("guests")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-              <ChevronLeft className="w-4 h-4" /> CHANGE GUESTS
+              <ChevronLeft className="w-4 h-4" /> {t.booking.nav.changeGuests}
             </button>
           </div>
         )}
@@ -408,9 +442,11 @@ const BookingPage = () => {
         {step === "confirm" && (
           <div className="animate-in fade-in duration-300">
             <div className="text-center mb-12">
-              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 5 OF 5</span>
-              <h2 className="font-display text-7xl tracking-wide uppercase">CONFIRM BOOKING</h2>
-              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">PLEASE REVIEW YOUR RESERVATION DETAILS</p>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">
+                {t.booking.stepLabel(stepIndex[step] + 1, stepLabels.length)}
+              </span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">{t.booking.confirm.heading}</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{t.booking.confirm.subtitle}</p>
             </div>
 
             <Card className="border-border bg-card rounded-none relative">
@@ -432,7 +468,7 @@ const BookingPage = () => {
                     <div>
                       <p className="font-display text-3xl tracking-wide uppercase leading-none mb-2">{guests}</p>
                       <p className="text-sm text-muted-foreground font-bold tracking-widest uppercase">
-                        {guests === 1 ? "GUEST" : "GUESTS"}
+                        {guests === 1 ? t.booking.guests.guest : t.booking.guests.guests}
                       </p>
                     </div>
                   </div>
@@ -442,22 +478,22 @@ const BookingPage = () => {
 
                 <div className="space-y-4 text-sm font-bold tracking-widest uppercase">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">NAME</span>
+                    <span className="text-muted-foreground">{t.booking.details.name}</span>
                     <span className="text-foreground">{name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">EMAIL</span>
+                    <span className="text-muted-foreground">{t.booking.details.email}</span>
                     <span className="text-foreground">{email}</span>
                   </div>
                   {phone && (
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">PHONE</span>
+                      <span className="text-muted-foreground">{t.booking.details.phone}</span>
                       <span className="text-foreground">{phone}</span>
                     </div>
                   )}
                   {specialRequests && (
                     <div className="flex justify-between gap-8">
-                      <span className="text-muted-foreground shrink-0">REQUESTS</span>
+                      <span className="text-muted-foreground shrink-0">{t.booking.details.requests}</span>
                       <span className="text-foreground text-right">{specialRequests}</span>
                     </div>
                   )}
@@ -466,15 +502,15 @@ const BookingPage = () => {
                 <Button
                   className="w-full h-16 text-2xl font-display tracking-widest bg-primary text-background hover:bg-primary/80 mt-4 rounded-none transition-transform active:scale-95"
                   onClick={handleConfirm}
-                  data-testid="button-confirm-booking"
+                  data-testid="button-confirm"
                 >
-                  CONFIRM RESERVATION
+                  {t.booking.confirm.button}
                 </Button>
               </CardContent>
             </Card>
 
             <button onClick={() => setStep("details")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-              <ChevronLeft className="w-4 h-4" /> EDIT DETAILS
+              <ChevronLeft className="w-4 h-4" /> {t.booking.nav.editDetails}
             </button>
           </div>
         )}

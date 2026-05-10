@@ -3,10 +3,31 @@ import { MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook } from "lucide-r
 import { RESTAURANT_CONFIG } from "@/data/restaurant";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LANGUAGES, LANGUAGE_LABELS } from "@/data/translations";
 
 const MapPage = () => {
+  const { language, setLanguage, t } = useLanguage();
   const { lat, lng } = RESTAURANT_CONFIG.coordinates;
   const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.01},${lat - 0.01},${lng + 0.01},${lat + 0.01}&layer=mapnik&marker=${lat},${lng}`;
+
+  const LanguageToggle = () => (
+    <div className="flex items-center border border-border/40 divide-x divide-border/40 rounded-none overflow-hidden ml-4">
+      {LANGUAGES.map((lang) => (
+        <button
+          key={lang}
+          onClick={() => setLanguage(lang)}
+          className={`px-2 py-1 text-[10px] font-bold tracking-widest uppercase transition-colors ${
+            language === lang
+              ? "text-primary bg-primary/5"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          }`}
+        >
+          {LANGUAGE_LABELS[lang]}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
@@ -14,14 +35,19 @@ const MapPage = () => {
       <header className="sticky top-0 z-50 bg-background border-b border-border">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-back">
-            MENU
+            {t.map.backToMenu || t.nav.menu}
           </Link>
           <h1 className="font-display text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
             JACO<span className="text-primary">.</span>
           </h1>
-          <Link href="/book" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book-from-map">
-            BOOK
-          </Link>
+          <div className="flex items-center">
+            <Link href="/book" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book-from-map">
+              {t.nav.book}
+            </Link>
+            <div className="ml-6 border-l border-border pl-6 h-8 flex items-center">
+              <LanguageToggle />
+            </div>
+          </div>
         </div>
       </header>
 
@@ -29,7 +55,7 @@ const MapPage = () => {
       <div className="border-b border-border bg-background py-20 lg:py-32 text-center">
         <div className="container mx-auto px-6">
           <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-6 block">
-            FIND US
+            {t.map.findUs}
           </span>
           <h1 className="font-display text-6xl lg:text-9xl leading-[0.85] tracking-wide mb-8 uppercase">
             {RESTAURANT_CONFIG.address.street}
@@ -50,7 +76,7 @@ const MapPage = () => {
               <CardContent className="p-8 space-y-10">
                 <div>
                   <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
-                    LOCATION
+                    {t.map.location}
                   </h3>
                   <div className="flex items-start gap-4">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
@@ -65,7 +91,7 @@ const MapPage = () => {
                 
                 <div>
                   <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
-                    HOURS
+                    {t.map.hours}
                   </h3>
                   <ul className="space-y-4">
                     {RESTAURANT_CONFIG.hours.map((h, i) => (
@@ -84,7 +110,7 @@ const MapPage = () => {
 
                 <div>
                   <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
-                    CONTACT
+                    {t.map.contact}
                   </h3>
                   <ul className="space-y-4 text-sm font-medium uppercase tracking-widest">
                     <li className="flex items-center gap-4">
