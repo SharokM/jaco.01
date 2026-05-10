@@ -1,6 +1,5 @@
-import React from "react";
 import { Link } from "wouter";
-import { ArrowLeft, MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook, CalendarDays } from "lucide-react";
+import { MapPin, Phone, Mail, Globe, Clock, Instagram, Facebook } from "lucide-react";
 import { RESTAURANT_CONFIG } from "@/data/restaurant";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -10,122 +9,133 @@ const MapPage = () => {
   const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.01},${lat - 0.01},${lng + 0.01},${lat + 0.01}&layer=mapnik&marker=${lat},${lng}`;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground font-sans">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-back">
-            <ArrowLeft className="w-4 h-4" />
-            <span>Menu</span>
+      <header className="sticky top-0 z-50 bg-background border-b border-border">
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+          <Link href="/" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-back">
+            MENU
           </Link>
-          <h1 className="font-serif text-xl font-bold tracking-tight text-foreground">
-            Jaco<span className="text-primary">.</span>
+          <h1 className="font-display text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
+            JACO<span className="text-primary">.</span>
           </h1>
-          <Link href="/book" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-book-from-map">
-            <CalendarDays className="w-4 h-4" />
-            <span>Book</span>
+          <Link href="/book" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-book-from-map">
+            BOOK
           </Link>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-8 lg:py-12">
-        <div className="max-w-5xl mx-auto space-y-8">
-          
-          <div className="text-center space-y-4 mb-12">
-            <h1 className="font-serif text-4xl lg:text-5xl font-bold text-foreground">{RESTAURANT_CONFIG.name}</h1>
-            <p className="text-xl text-primary font-medium italic">{RESTAURANT_CONFIG.tagline}</p>
-            <p className="max-w-2xl mx-auto text-muted-foreground leading-relaxed">
-              {RESTAURANT_CONFIG.description}
-            </p>
-          </div>
+      {/* Hero Section */}
+      <div className="border-b border-border bg-background py-20 lg:py-32 text-center">
+        <div className="container mx-auto px-6">
+          <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-6 block">
+            FIND US
+          </span>
+          <h1 className="font-display text-6xl lg:text-9xl leading-[0.85] tracking-wide mb-8 uppercase">
+            {RESTAURANT_CONFIG.address.street}
+          </h1>
+          <p className="max-w-2xl mx-auto text-muted-foreground text-lg leading-relaxed">
+            {RESTAURANT_CONFIG.description}
+          </p>
+        </div>
+      </div>
 
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-            
-            {/* Info Cards */}
-            <div className="lg:col-span-2 space-y-6">
-              <Card className="border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
-                <CardContent className="p-6 space-y-6">
-                  <div>
-                    <h3 className="font-serif text-xl mb-4 flex items-center gap-2">
-                      <MapPin className="w-5 h-5 text-primary" />
-                      Location
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
+      <main className="container mx-auto px-6 py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12 items-start">
+          
+          {/* Info Cards */}
+          <div className="lg:col-span-2 space-y-8">
+            <Card className="border-border bg-card rounded-none overflow-hidden relative">
+              <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+              <CardContent className="p-8 space-y-10">
+                <div>
+                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                    LOCATION
+                  </h3>
+                  <div className="flex items-start gap-4">
+                    <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
+                    <p className="text-muted-foreground font-sans leading-relaxed text-sm font-medium uppercase tracking-widest">
                       {RESTAURANT_CONFIG.address.street}<br />
                       {RESTAURANT_CONFIG.address.city}, {RESTAURANT_CONFIG.address.state} {RESTAURANT_CONFIG.address.zip}
                     </p>
                   </div>
-                  
-                  <Separator className="bg-border/50" />
-                  
-                  <div>
-                    <h3 className="font-serif text-xl mb-4 flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-primary" />
-                      Hours
-                    </h3>
-                    <ul className="space-y-3">
-                      {RESTAURANT_CONFIG.hours.map((h, i) => (
-                        <li key={i} className="flex justify-between text-sm">
-                          <span className="text-foreground font-medium">{h.day}</span>
+                </div>
+                
+                <Separator className="bg-border" />
+                
+                <div>
+                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                    HOURS
+                  </h3>
+                  <ul className="space-y-4">
+                    {RESTAURANT_CONFIG.hours.map((h, i) => (
+                      <li key={i} className="flex items-start gap-4 text-sm font-medium uppercase tracking-widest">
+                        <Clock className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                        <div>
+                          <span className="text-foreground block mb-1">{h.day}</span>
                           <span className="text-muted-foreground">{h.time}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Separator className="bg-border/50" />
-
-                  <div>
-                    <h3 className="font-serif text-xl mb-4 flex items-center gap-2">
-                      <Phone className="w-5 h-5 text-primary" />
-                      Contact
-                    </h3>
-                    <ul className="space-y-3 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-3">
-                        <Phone className="w-4 h-4" />
-                        <a href={`tel:${RESTAURANT_CONFIG.phone}`} className="hover:text-primary transition-colors">{RESTAURANT_CONFIG.phone}</a>
+                        </div>
                       </li>
-                      <li className="flex items-center gap-3">
-                        <Mail className="w-4 h-4" />
-                        <a href={`mailto:${RESTAURANT_CONFIG.email}`} className="hover:text-primary transition-colors">{RESTAURANT_CONFIG.email}</a>
-                      </li>
-                      <li className="flex items-center gap-3">
-                        <Globe className="w-4 h-4" />
-                        <a href={`https://${RESTAURANT_CONFIG.website}`} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">{RESTAURANT_CONFIG.website}</a>
-                      </li>
-                    </ul>
-                  </div>
+                    ))}
+                  </ul>
+                </div>
 
-                </CardContent>
-              </Card>
+                <Separator className="bg-border" />
 
-              <div className="flex items-center justify-center gap-6 pt-4">
-                <a href={RESTAURANT_CONFIG.social.instagram} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a href={RESTAURANT_CONFIG.social.facebook} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                  <Facebook className="w-5 h-5" />
-                </a>
-              </div>
+                <div>
+                  <h3 className="font-display text-4xl mb-4 tracking-wide uppercase text-foreground">
+                    CONTACT
+                  </h3>
+                  <ul className="space-y-4 text-sm font-medium uppercase tracking-widest">
+                    <li className="flex items-center gap-4">
+                      <Phone className="w-5 h-5 text-primary shrink-0" />
+                      <a href={`tel:${RESTAURANT_CONFIG.phone}`} className="text-muted-foreground hover:text-primary transition-colors">{RESTAURANT_CONFIG.phone}</a>
+                    </li>
+                    <li className="flex items-center gap-4">
+                      <Mail className="w-5 h-5 text-primary shrink-0" />
+                      <a href={`mailto:${RESTAURANT_CONFIG.email}`} className="text-muted-foreground hover:text-primary transition-colors">{RESTAURANT_CONFIG.email}</a>
+                    </li>
+                    <li className="flex items-center gap-4">
+                      <Globe className="w-5 h-5 text-primary shrink-0" />
+                      <a href={`https://${RESTAURANT_CONFIG.website}`} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">{RESTAURANT_CONFIG.website}</a>
+                    </li>
+                  </ul>
+                </div>
+
+              </CardContent>
+            </Card>
+
+            <div className="flex items-center justify-start gap-6 pt-4">
+              <a href={RESTAURANT_CONFIG.social.instagram} target="_blank" rel="noreferrer" className="w-14 h-14 border border-border bg-card flex items-center justify-center text-muted-foreground hover:bg-primary hover:border-primary hover:text-background transition-colors">
+                <Instagram className="w-6 h-6" />
+              </a>
+              <a href={RESTAURANT_CONFIG.social.facebook} target="_blank" rel="noreferrer" className="w-14 h-14 border border-border bg-card flex items-center justify-center text-muted-foreground hover:bg-primary hover:border-primary hover:text-background transition-colors">
+                <Facebook className="w-6 h-6" />
+              </a>
             </div>
-
-            {/* Map Frame */}
-            <div className="lg:col-span-3 h-[500px] lg:h-full min-h-[500px] rounded-2xl overflow-hidden border border-border/50 shadow-xl shadow-black/5 relative group">
-              <iframe
-                title="Restaurant Location"
-                width="100%"
-                height="100%"
-                frameBorder="0"
-                scrolling="no"
-                marginHeight={0}
-                marginWidth={0}
-                src={mapUrl}
-                className="absolute inset-0 w-full h-full grayscale-[20%] contrast-125 opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
-              />
-              <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-black/10 rounded-2xl"></div>
-            </div>
-
           </div>
+
+          {/* Map Frame */}
+          <div className="lg:col-span-3 h-[600px] lg:h-full min-h-[600px] border border-border relative group">
+            <iframe
+              title="Restaurant Location"
+              width="100%"
+              height="100%"
+              frameBorder="0"
+              scrolling="no"
+              marginHeight={0}
+              marginWidth={0}
+              src={mapUrl}
+              className="absolute inset-0 w-full h-full grayscale-[80%] contrast-125 opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
+            />
+            <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-border"></div>
+            {/* Corner accents */}
+            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary m-4 pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary m-4 pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary m-4 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary m-4 pointer-events-none"></div>
+          </div>
+
         </div>
       </main>
     </div>

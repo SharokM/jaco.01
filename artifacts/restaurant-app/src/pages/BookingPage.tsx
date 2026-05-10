@@ -1,32 +1,29 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, ChevronLeft, ChevronRight, Users, Clock, CheckCircle2, CalendarDays } from "lucide-react";
+import { ChevronLeft, ChevronRight, Users, Clock, CheckCircle2, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
-// ── Editable config ──────────────────────────────────────────
 const TIME_SLOTS = [
-  "12:00 pm", "12:30 pm", "1:00 pm", "1:30 pm",
-  "6:00 pm", "6:30 pm", "7:00 pm", "7:30 pm",
-  "8:00 pm", "8:30 pm", "9:00 pm",
+  "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM",
+  "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM",
+  "8:00 PM", "8:30 PM", "9:00 PM",
 ];
 
 const GUEST_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-// Dates that are fully booked (YYYY-MM-DD format)
 const UNAVAILABLE_DATES = new Set([
   "2026-05-15", "2026-05-16", "2026-05-22",
   "2026-05-29", "2026-05-30", "2026-06-05",
 ]);
-// ─────────────────────────────────────────────────────────────
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+  "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
 ];
 
 function toKey(y: number, m: number, d: number) {
@@ -55,7 +52,6 @@ const BookingPage = () => {
   const [step, setStep] = useState<Step>("date");
   const [confirmed, setConfirmed] = useState(false);
 
-  // Build calendar grid
   const firstDay = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
   const cells: (number | null)[] = [
@@ -87,7 +83,7 @@ const BookingPage = () => {
     const [y, m, d] = key.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("en-US", {
       weekday: "long", month: "long", day: "numeric", year: "numeric",
-    });
+    }).toUpperCase();
   };
 
   const handleConfirm = () => {
@@ -96,17 +92,15 @@ const BookingPage = () => {
 
   if (confirmed) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-500">
-        <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-          <CheckCircle2 className="w-10 h-10 text-primary" />
-        </div>
-        <h1 className="font-serif text-4xl mb-3">You're confirmed.</h1>
-        <p className="text-muted-foreground max-w-sm mb-2">
-          {guests} {guests === 1 ? "guest" : "guests"} · {selectedTime}
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-500 font-sans">
+        <CheckCircle2 className="w-24 h-24 text-primary mb-8 animate-bounce" />
+        <h1 className="font-display text-7xl mb-4 tracking-wide">YOU'RE CONFIRMED.</h1>
+        <p className="text-primary font-bold tracking-widest uppercase mb-4 text-lg">
+          {guests} {guests === 1 ? "GUEST" : "GUESTS"} · {selectedTime}
         </p>
-        <p className="font-medium text-foreground mb-8">{selectedDate ? formatDate(selectedDate) : ""}</p>
-        <p className="text-sm text-muted-foreground mb-8 max-w-sm">
-          A confirmation has been sent to <span className="font-medium text-foreground">{email}</span>. We look forward to welcoming you.
+        <p className="font-display text-4xl text-foreground mb-8 tracking-wider">{selectedDate ? formatDate(selectedDate) : ""}</p>
+        <p className="text-muted-foreground font-medium mb-12 max-w-sm leading-relaxed uppercase tracking-widest text-xs">
+          A CONFIRMATION HAS BEEN SENT TO <span className="text-foreground">{email}</span>. WE LOOK FORWARD TO WELCOMING YOU.
         </p>
         <Button
           variant="outline"
@@ -115,10 +109,10 @@ const BookingPage = () => {
             setGuests(null); setName(""); setEmail(""); setPhone("");
             setSpecialRequests(""); setStep("date");
           }}
-          className="border-border hover:border-primary/40"
+          className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground uppercase font-bold tracking-widest rounded-none h-14 px-8"
           data-testid="button-new-booking"
         >
-          Make Another Booking
+          MAKE ANOTHER BOOKING
         </Button>
       </div>
     );
@@ -128,46 +122,45 @@ const BookingPage = () => {
   const stepLabels: Step[] = ["date", "time", "guests", "details", "confirm"];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-back-menu">
-            <ArrowLeft className="w-4 h-4" />
-            <span>Menu</span>
+    <div className="min-h-screen bg-background text-foreground font-sans pb-32">
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 bg-background border-b border-border">
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
+          <Link href="/" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-back-menu">
+            MENU
           </Link>
-          <h1 className="font-serif text-xl font-bold tracking-tight">
-            Jaco<span className="text-primary">.</span>
+          <h1 className="font-display text-4xl tracking-widest absolute left-1/2 -translate-x-1/2">
+            JACO<span className="text-primary">.</span>
           </h1>
-          <Link href="/map" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors" data-testid="link-map-from-book">
-            Location
+          <Link href="/map" className="text-xs font-bold tracking-widest text-foreground hover:text-primary transition-colors uppercase" data-testid="link-map-from-book">
+            LOCATION
           </Link>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-10 max-w-2xl">
+      <main className="container mx-auto px-6 py-16 max-w-3xl">
         {/* Step progress */}
-        <div className="flex items-center justify-center gap-2 mb-10">
+        <div className="flex items-center justify-center gap-4 mb-16">
           {stepLabels.map((s, i) => (
-            <div key={s} className="flex items-center gap-2">
+            <div key={s} className="flex items-center gap-4">
               <button
                 onClick={() => {
                   if (i < stepIndex[step]) setStep(s);
                 }}
                 disabled={i >= stepIndex[step]}
-                className={`w-8 h-8 rounded-full text-xs font-semibold flex items-center justify-center transition-all ${
+                className={`w-12 h-12 flex items-center justify-center font-display text-2xl transition-colors border ${
                   i < stepIndex[step]
-                    ? "bg-primary/20 text-primary hover:bg-primary/30 cursor-pointer"
+                    ? "bg-background text-primary border-primary hover:bg-primary/10 cursor-pointer"
                     : i === stepIndex[step]
-                    ? "bg-primary text-primary-foreground ring-4 ring-primary/20"
-                    : "bg-muted text-muted-foreground cursor-default"
+                    ? "bg-primary text-background border-primary"
+                    : "bg-card text-muted-foreground border-border cursor-default"
                 }`}
                 data-testid={`step-${s}`}
               >
-                {i < stepIndex[step] ? "✓" : i + 1}
+                {i < stepIndex[step] ? "✓" : String(i + 1).padStart(2, '0')}
               </button>
               {i < stepLabels.length - 1 && (
-                <div className={`w-8 h-px transition-colors ${i < stepIndex[step] ? "bg-primary/40" : "bg-border"}`} />
+                <div className={`w-12 h-px transition-colors ${i < stepIndex[step] ? "bg-primary" : "bg-border"}`} />
               )}
             </div>
           ))}
@@ -175,47 +168,45 @@ const BookingPage = () => {
 
         {/* STEP 1 — Date */}
         {step === "date" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="text-center mb-8">
-              <h2 className="font-serif text-3xl mb-2">Choose a date</h2>
-              <p className="text-muted-foreground text-sm">Select your preferred visit date</p>
+          <div className="animate-in fade-in duration-300">
+            <div className="text-center mb-12">
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 1 OF 5</span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">CHOOSE A DATE</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">SELECT YOUR PREFERRED VISIT DATE</p>
             </div>
 
-            <Card className="border-border/50 overflow-hidden shadow-lg shadow-black/5">
-              <CardContent className="p-6">
-                {/* Month header */}
-                <div className="flex items-center justify-between mb-6">
+            <Card className="border-border bg-card rounded-none">
+              <CardContent className="p-8">
+                <div className="flex items-center justify-between mb-8 pb-6 border-b border-border">
                   <button
                     onClick={prevMonth}
                     disabled={!canPrevMonth}
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                    className="w-12 h-12 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors disabled:opacity-30 disabled:pointer-events-none bg-background"
                     data-testid="btn-prev-month"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <ChevronLeft className="w-6 h-6" />
                   </button>
-                  <span className="font-serif text-xl font-semibold">
+                  <span className="font-display text-4xl tracking-wider uppercase">
                     {MONTHS[viewMonth]} {viewYear}
                   </span>
                   <button
                     onClick={nextMonth}
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                    className="w-12 h-12 border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors bg-background"
                     data-testid="btn-next-month"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-6 h-6" />
                   </button>
                 </div>
 
-                {/* Day headers */}
-                <div className="grid grid-cols-7 mb-2">
+                <div className="grid grid-cols-7 mb-4">
                   {DAYS.map(d => (
-                    <div key={d} className="text-center text-xs font-semibold text-muted-foreground py-2 uppercase tracking-wider">
+                    <div key={d} className="text-center font-display text-2xl text-muted-foreground py-2 tracking-wider">
                       {d}
                     </div>
                   ))}
                 </div>
 
-                {/* Date grid */}
-                <div className="grid grid-cols-7 gap-1">
+                <div className="grid grid-cols-7 gap-2">
                   {cells.map((day, idx) => {
                     if (!day) return <div key={idx} />;
                     const key = toKey(viewYear, viewMonth, day);
@@ -232,23 +223,23 @@ const BookingPage = () => {
                         disabled={disabled}
                         data-testid={`date-cell-${key}`}
                         className={`
-                          aspect-square w-full rounded-xl text-sm font-medium flex items-center justify-center transition-all
-                          ${disabled ? "text-muted-foreground/40 cursor-not-allowed" : "hover:bg-primary/10 hover:text-primary cursor-pointer"}
-                          ${isSelected ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30 scale-105 hover:bg-primary hover:text-primary-foreground" : ""}
-                          ${isToday && !isSelected ? "ring-1 ring-primary/40 text-primary font-bold" : ""}
-                          ${unavailable && !past ? "line-through opacity-40" : ""}
+                          aspect-square w-full font-display text-3xl flex items-center justify-center transition-all border
+                          ${disabled ? "text-muted-foreground/30 border-transparent cursor-not-allowed bg-background/50" : "bg-background border-border text-foreground hover:border-primary hover:text-primary cursor-pointer"}
+                          ${isSelected ? "bg-primary border-primary text-background hover:bg-primary hover:text-background" : ""}
+                          ${isToday && !isSelected ? "border-primary text-primary" : ""}
+                          ${unavailable && !past ? "relative overflow-hidden before:absolute before:inset-0 before:bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSJ0cmFuc3BhcmVudCI+PC9yZWN0Pgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIj48L3BhdGg+Cjwvc3ZnPg==')] before:opacity-100 opacity-60" : ""}
                         `}
                       >
-                        {day}
+                        {String(day).padStart(2, '0')}
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="flex items-center gap-6 mt-6 pt-4 border-t border-border/50 text-xs text-muted-foreground justify-center">
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-primary inline-block" /> Selected</span>
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full ring-1 ring-primary inline-block" /> Today</span>
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-muted inline-block" /> Unavailable</span>
+                <div className="flex items-center gap-8 mt-10 pt-6 border-t border-border font-display text-xl text-muted-foreground justify-center tracking-wider">
+                  <span className="flex items-center gap-3"><span className="w-4 h-4 bg-primary inline-block" /> SELECTED</span>
+                  <span className="flex items-center gap-3"><span className="w-4 h-4 border border-primary inline-block" /> TODAY</span>
+                  <span className="flex items-center gap-3"><span className="w-4 h-4 bg-muted inline-block" /> UNAVAILABLE</span>
                 </div>
               </CardContent>
             </Card>
@@ -257,24 +248,25 @@ const BookingPage = () => {
 
         {/* STEP 2 — Time */}
         {step === "time" && selectedDate && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="text-center mb-8">
-              <h2 className="font-serif text-3xl mb-2">Choose a time</h2>
-              <p className="text-muted-foreground text-sm">{formatDate(selectedDate)}</p>
+          <div className="animate-in fade-in duration-300">
+            <div className="text-center mb-12">
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 2 OF 5</span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">CHOOSE A TIME</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{formatDate(selectedDate)}</p>
             </div>
 
-            <Card className="border-border/50 shadow-lg shadow-black/5">
-              <CardContent className="p-6">
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+            <Card className="border-border bg-card rounded-none">
+              <CardContent className="p-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                   {TIME_SLOTS.map((slot) => (
                     <button
                       key={slot}
                       onClick={() => { setSelectedTime(slot); setStep("guests"); }}
                       data-testid={`time-slot-${slot.replace(/[:\s]/g, "-")}`}
-                      className={`py-3 px-2 rounded-xl border text-sm font-medium transition-all hover:border-primary/50 hover:text-primary hover:bg-primary/5 ${
+                      className={`h-16 flex items-center justify-center font-display text-2xl tracking-wider transition-all border ${
                         selectedTime === slot
-                          ? "border-primary bg-primary/10 text-primary"
-                          : "border-border text-foreground"
+                          ? "border-primary bg-primary text-background"
+                          : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
                       }`}
                     >
                       {slot}
@@ -284,190 +276,205 @@ const BookingPage = () => {
               </CardContent>
             </Card>
 
-            <button onClick={() => setStep("date")} className="mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-              <ChevronLeft className="w-3 h-3" /> Change date
+            <button onClick={() => setStep("date")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <ChevronLeft className="w-4 h-4" /> CHANGE DATE
             </button>
           </div>
         )}
 
         {/* STEP 3 — Guests */}
         {step === "guests" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="text-center mb-8">
-              <h2 className="font-serif text-3xl mb-2">How many guests?</h2>
-              <p className="text-muted-foreground text-sm">{selectedDate ? formatDate(selectedDate) : ""} · {selectedTime}</p>
+          <div className="animate-in fade-in duration-300">
+            <div className="text-center mb-12">
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 3 OF 5</span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">HOW MANY GUESTS?</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">{selectedDate ? formatDate(selectedDate) : ""} · {selectedTime}</p>
             </div>
 
-            <Card className="border-border/50 shadow-lg shadow-black/5">
-              <CardContent className="p-6">
-                <div className="grid grid-cols-4 gap-3">
+            <Card className="border-border bg-card rounded-none">
+              <CardContent className="p-8">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {GUEST_OPTIONS.map((n) => (
                     <button
                       key={n}
                       onClick={() => { setGuests(n); setStep("details"); }}
                       data-testid={`guest-count-${n}`}
-                      className={`aspect-square rounded-xl border flex flex-col items-center justify-center gap-1 transition-all hover:border-primary/50 hover:bg-primary/5 ${
+                      className={`aspect-square flex flex-col items-center justify-center gap-2 transition-all border ${
                         guests === n
-                          ? "border-primary bg-primary/10 text-primary"
-                          : "border-border text-foreground"
+                          ? "border-primary bg-primary text-background"
+                          : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
                       }`}
                     >
-                      <Users className="w-4 h-4" />
-                      <span className="text-lg font-semibold">{n}</span>
-                      <span className="text-xs text-muted-foreground">{n === 1 ? "guest" : "guests"}</span>
+                      <Users className="w-6 h-6 mb-2 opacity-50" />
+                      <span className="font-display text-6xl leading-none">{n}</span>
+                      <span className="font-display text-xl tracking-wider">{n === 1 ? "GUEST" : "GUESTS"}</span>
                     </button>
                   ))}
                 </div>
-                <p className="text-center text-xs text-muted-foreground mt-4">For parties larger than 8, please call us directly.</p>
+                <p className="text-center font-display text-xl text-muted-foreground mt-8 tracking-wider">
+                  FOR PARTIES LARGER THAN 8, PLEASE CALL US DIRECTLY.
+                </p>
               </CardContent>
             </Card>
 
-            <button onClick={() => setStep("time")} className="mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-              <ChevronLeft className="w-3 h-3" /> Change time
+            <button onClick={() => setStep("time")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <ChevronLeft className="w-4 h-4" /> CHANGE TIME
             </button>
           </div>
         )}
 
         {/* STEP 4 — Details */}
         {step === "details" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="text-center mb-8">
-              <h2 className="font-serif text-3xl mb-2">Your details</h2>
-              <p className="text-muted-foreground text-sm">{guests} {guests === 1 ? "guest" : "guests"} · {selectedTime} · {selectedDate ? formatDate(selectedDate) : ""}</p>
+          <div className="animate-in fade-in duration-300">
+            <div className="text-center mb-12">
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 4 OF 5</span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">YOUR DETAILS</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">
+                {guests} {guests === 1 ? "GUEST" : "GUESTS"} · {selectedTime} · {selectedDate ? formatDate(selectedDate) : ""}
+              </p>
             </div>
 
-            <Card className="border-border/50 shadow-lg shadow-black/5">
-              <CardContent className="p-6 space-y-5">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="text-sm font-medium">Full Name</Label>
+            <Card className="border-border bg-card rounded-none">
+              <CardContent className="p-8 space-y-6">
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label htmlFor="name" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">FULL NAME</Label>
                     <Input
                       id="name"
-                      placeholder="Jane Smith"
+                      placeholder="JOHN DOE"
                       value={name}
                       onChange={e => setName(e.target.value)}
-                      className="h-11"
+                      className="h-14 bg-background border-border rounded-none focus-visible:ring-primary uppercase font-medium"
                       data-testid="input-name"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone" className="text-sm font-medium">Phone</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="phone" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">PHONE</Label>
                     <Input
                       id="phone"
                       placeholder="+1 (555) 000-0000"
                       value={phone}
                       onChange={e => setPhone(e.target.value)}
-                      className="h-11"
+                      className="h-14 bg-background border-border rounded-none focus-visible:ring-primary uppercase font-medium"
                       data-testid="input-phone"
                     />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="email" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">EMAIL</Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="jane@example.com"
+                    placeholder="JOHN@EXAMPLE.COM"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="h-11"
+                    className="h-14 bg-background border-border rounded-none focus-visible:ring-primary uppercase font-medium"
                     data-testid="input-email"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="requests" className="text-sm font-medium">Special Requests <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                <div className="space-y-3">
+                  <Label htmlFor="requests" className="text-xs font-bold tracking-widest uppercase text-muted-foreground">
+                    SPECIAL REQUESTS <span className="opacity-50">(OPTIONAL)</span>
+                  </Label>
                   <textarea
                     id="requests"
-                    placeholder="Allergies, dietary requirements, occasion..."
+                    placeholder="ALLERGIES, DIETARY REQUIREMENTS, OCCASION..."
                     value={specialRequests}
                     onChange={e => setSpecialRequests(e.target.value)}
-                    rows={3}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
+                    rows={4}
+                    className="w-full border border-border bg-background px-4 py-3 text-sm font-medium uppercase placeholder:text-muted-foreground/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary resize-none"
                     data-testid="input-requests"
                   />
                 </div>
 
                 <Button
-                  className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 mt-2"
+                  className="w-full h-16 text-2xl font-display tracking-widest bg-primary text-background hover:bg-primary/80 mt-8 rounded-none transition-transform active:scale-95 disabled:opacity-50"
                   disabled={!name.trim() || !email.trim()}
                   onClick={() => setStep("confirm")}
                   data-testid="button-continue"
                 >
-                  Continue
+                  CONTINUE TO CONFIRM
                 </Button>
               </CardContent>
             </Card>
 
-            <button onClick={() => setStep("guests")} className="mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-              <ChevronLeft className="w-3 h-3" /> Change guests
+            <button onClick={() => setStep("guests")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <ChevronLeft className="w-4 h-4" /> CHANGE GUESTS
             </button>
           </div>
         )}
 
         {/* STEP 5 — Confirm */}
         {step === "confirm" && (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="text-center mb-8">
-              <h2 className="font-serif text-3xl mb-2">Confirm booking</h2>
-              <p className="text-muted-foreground text-sm">Please review your reservation details</p>
+          <div className="animate-in fade-in duration-300">
+            <div className="text-center mb-12">
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">STEP 5 OF 5</span>
+              <h2 className="font-display text-7xl tracking-wide uppercase">CONFIRM BOOKING</h2>
+              <p className="text-muted-foreground text-sm uppercase tracking-widest mt-4">PLEASE REVIEW YOUR RESERVATION DETAILS</p>
             </div>
 
-            <Card className="border-border/50 shadow-lg shadow-black/5">
-              <CardContent className="p-6 space-y-5">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-primary/5 rounded-xl">
-                    <CalendarDays className="w-5 h-5 text-primary shrink-0" />
+            <Card className="border-border bg-card rounded-none relative">
+              <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+              <CardContent className="p-8 space-y-8">
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="flex items-start gap-4 p-6 bg-background border border-border">
+                    <CalendarDays className="w-6 h-6 text-primary shrink-0 mt-1" />
                     <div>
-                      <p className="font-medium">{selectedDate ? formatDate(selectedDate) : ""}</p>
-                      <p className="text-sm text-muted-foreground flex items-center gap-1 mt-0.5">
-                        <Clock className="w-3 h-3" /> {selectedTime}
+                      <p className="font-display text-3xl tracking-wide uppercase leading-none mb-2">{selectedDate ? formatDate(selectedDate) : ""}</p>
+                      <p className="text-sm text-muted-foreground font-bold tracking-widest flex items-center gap-2">
+                        <Clock className="w-4 h-4" /> {selectedTime}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-xl">
-                    <Users className="w-5 h-5 text-muted-foreground shrink-0" />
-                    <p className="font-medium">{guests} {guests === 1 ? "guest" : "guests"}</p>
+                  <div className="flex items-start gap-4 p-6 bg-background border border-border">
+                    <Users className="w-6 h-6 text-primary shrink-0 mt-1" />
+                    <div>
+                      <p className="font-display text-3xl tracking-wide uppercase leading-none mb-2">{guests}</p>
+                      <p className="text-sm text-muted-foreground font-bold tracking-widest uppercase">
+                        {guests === 1 ? "GUEST" : "GUESTS"}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <Separator className="bg-border/50" />
+                <Separator className="bg-border" />
 
-                <div className="space-y-2 text-sm">
+                <div className="space-y-4 text-sm font-bold tracking-widest uppercase">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Name</span>
-                    <span className="font-medium">{name}</span>
+                    <span className="text-muted-foreground">NAME</span>
+                    <span className="text-foreground">{name}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Email</span>
-                    <span className="font-medium">{email}</span>
+                    <span className="text-muted-foreground">EMAIL</span>
+                    <span className="text-foreground">{email}</span>
                   </div>
                   {phone && (
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Phone</span>
-                      <span className="font-medium">{phone}</span>
+                      <span className="text-muted-foreground">PHONE</span>
+                      <span className="text-foreground">{phone}</span>
                     </div>
                   )}
                   {specialRequests && (
-                    <div className="flex justify-between gap-4">
-                      <span className="text-muted-foreground shrink-0">Requests</span>
-                      <span className="font-medium text-right">{specialRequests}</span>
+                    <div className="flex justify-between gap-8">
+                      <span className="text-muted-foreground shrink-0">REQUESTS</span>
+                      <span className="text-foreground text-right">{specialRequests}</span>
                     </div>
                   )}
                 </div>
 
                 <Button
-                  className="w-full h-12 text-base font-medium bg-foreground text-background hover:bg-foreground/90 shadow-xl shadow-black/10 transition-all active:scale-95"
+                  className="w-full h-16 text-2xl font-display tracking-widest bg-primary text-background hover:bg-primary/80 mt-4 rounded-none transition-transform active:scale-95"
                   onClick={handleConfirm}
                   data-testid="button-confirm-booking"
                 >
-                  Confirm Reservation
+                  CONFIRM RESERVATION
                 </Button>
               </CardContent>
             </Card>
 
-            <button onClick={() => setStep("details")} className="mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
-              <ChevronLeft className="w-3 h-3" /> Edit details
+            <button onClick={() => setStep("details")} className="mt-8 mx-auto text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <ChevronLeft className="w-4 h-4" /> EDIT DETAILS
             </button>
           </div>
         )}
